@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Camel/Pascal to Snake case converter</title>
+<style>
+body {font-family: Arial, sans-serif; margin: 2rem;}
+textarea {width: 100%; height: 4rem;}
+#output {margin-top: 1rem; font-weight: bold;}
+</style>
+</head>
+<body>
+<h1>Case Converter</h1>
+<p>Enter a string in <strong>camelCase</strong> or <strong>PascalCase</strong> and click Convert to get <strong>snake_case</strong>:</p>
+<textarea id="input" placeholder="e.g., myVariableName"></textarea>
+<br>
+<button onclick="convert()">Convert</button>
+<div id="output"></div>
+<script>
+function convert(){
+  const str = document.getElementById('input').value.trim();
+  if (!str) {document.getElementById('output').textContent=''; return;}
+  const snake = str.replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+                 .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+                 .toLowerCase();
+  document.getElementById('output').textContent = snake;
+}
+</script>
+</body>
+</html>
